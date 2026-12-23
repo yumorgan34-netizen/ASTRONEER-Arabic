@@ -8,7 +8,7 @@
 ![المنصة](https://img.shields.io/badge/platform-Windows-0b6fc2?style=flat-square)
 ![السعر](https://img.shields.io/badge/price-free-2ea44f?style=flat-square)
 
-[**⬇️ تحميل التعريب v1.0**](https://github.com/yumorgan34-netizen/ASTRONEER-Arabic/releases/latest) · [سجل الإصدارات](https://github.com/yumorgan34-netizen/ASTRONEER-Arabic/releases) · [الإبلاغ عن مشكلة](https://github.com/yumorgan34-netizen/ASTRONEER-Arabic/issues/new) · [ملاحظات الحقوق](NOTICE.md)
+[**⬇️ تحميل التعريب v1.1**](https://github.com/yumorgan34-netizen/ASTRONEER-Arabic/releases/latest) · [سجل الإصدارات](https://github.com/yumorgan34-netizen/ASTRONEER-Arabic/releases) · [الإبلاغ عن مشكلة](https://github.com/yumorgan34-netizen/ASTRONEER-Arabic/issues/new) · [ملاحظات الحقوق](NOTICE.md)
 
 </div>
 
@@ -23,8 +23,8 @@
 | **اللعبة** | ASTRONEER — أسترونير |
 | **المعرّف على Steam** | [361420](https://store.steampowered.com/app/361420) |
 | **المنصة** | Steam · Windows |
-| **الإصدار** | v1.0 — 2026-12-21 |
-| **حجم الحزمة** | 44.0 م.ب |
+| **الإصدار** | v1.1 — 2026-12-23 |
+| **حجم الحزمة** | 3.6 م.ب |
 | **صيغة التوزيع** | حزمة ZIP — ملفات ترجمة فقط |
 
 ## ما الذي يشمله
@@ -38,24 +38,31 @@
 - نسخة أصلية من **ASTRONEER** على Steam (رقم اللعبة 361420) — Windows.
 - إغلاق اللعبة تمامًا قبل التثبيت.
 - لا تحتاج تغيير لغة اللعبة.
-- لا تحتاج Python ولا أي برنامج إضافي، ولا اتصال بالإنترنت.
+- **Python 3.10 أو أحدث** لتشغيل أداة التثبيت (من python.org). لا تحتاج اتصالًا بالإنترنت.
 
-## التثبيت التلقائي
+## التثبيت
 
 1. أغلق اللعبة تمامًا من Steam.
-2. فك ضغط الحزمة وشغّل `AstroneerArabicPatch.exe`.
-3. إن لم يجد مجلد اللعبة تلقائيًا فاختره: المجلد الذي فيه `Astro-Win64-Shipping.exe` (غالبًا `...\steamapps\common\ASTRONEER`).
-4. اضغط **تثبيت التعريب**، ثم اضغط **تشغيل اللعبة**.
+2. فك ضغط الحزمة في مجلد فارغ، وانقر نقرًا مزدوجًا على `TML_Launcher.pyw`.
+3. اختر مجلد اللعبة (المجلد الذي فيه `Astro-Win64-Shipping.exe`، غالبًا `...\steamapps\common\ASTRONEER`).
+4. اضغط **تثبيت التعريب**.
+5. شغّل اللعبة.
+
+بديل بسطر الأوامر من داخل مجلد الحزمة:
+
+```bat
+python apply_patch.py "مسار مجلد اللعبة"
+```
 
 ## التثبيت اليدوي
 
-1. انسخ `Astro-WindowsNoEditor_Arabic_P.pak` من الحزمة.
+1. انسخ `Astro-WindowsNoEditor_Arabic_P.pak` من مجلد `payload\Astro\Content\Paks` داخل الحزمة.
 2. الصقه في مجلد اللعبة داخل `Astro\Content\Paks`.
-3. شغّل اللعبة. التفاصيل خطوة بخطوة في `INSTALL_MANUAL_AR.txt` داخل الحزمة.
+3. شغّل اللعبة.
 
 ## الإزالة والاستعادة
 
-- افتح البرنامج واضغط **إزالة التعريب**؛ يُحذف ملف التعريب فقط وتعود اللعبة الإنجليزية كما كانت.
+- افتح الأداة واضغط **إزالة التعريب**، أو نفّذ `python remove_patch.py "مسار مجلد اللعبة"`؛ يُحذف ملف التعريب فقط وتعود اللعبة الإنجليزية كما كانت.
 - يدويًا: احذف `Astro-WindowsNoEditor_Arabic_P.pak` من `Astro\Content\Paks`.
 - بديل دائم: Steam ← خصائص اللعبة ← الملفات المثبّتة ← **التحقق من سلامة ملفات اللعبة**.
 
@@ -63,11 +70,23 @@
 
 ## بعد تحديث اللعبة من Steam
 
-حدّث اللعبة، ثم شغّل البرنامج واضغط **تثبيت التعريب** مرة أخرى. البرنامج ينبّهك إن اختلفت نسخة اللعبة عن النسخة التي بُني عليها التعريب؛ عندها قد يظهر بعض النص الجديد بالإنجليزية حتى يُحدَّث التعريب.
+حدّث اللعبة، ثم شغّل الأداة واضغط **تثبيت التعريب** مرة أخرى. إن رفضت الأداة التثبيت فنسخة اللعبة تغيّرت عن النسخة التي بُني عليها التعريب؛ عندها قد يظهر بعض النص الجديد بالإنجليزية حتى يُحدَّث التعريب.
+
+## التحقق من الحزمة
+
+```bat
+certutil -hashfile ASTRONEER_Arabic_v1.1.zip SHA256
+```
+
+البصمة الصحيحة موجودة في `SHA256SUMS.txt`. وللتحقق من ملفات الحزمة بعد فك الضغط:
+
+```bat
+python verify_patch.py
+```
 
 ## تحذير برامج الحماية
 
-البرنامج لا يتصل بالإنترنت، ولا يحتاج صلاحيات مدير، ولا يكتب في سجل النظام. بعض برامج الحماية تعترض برامج ضغط Python. لا تعطّل الحماية: اختر «مزيد من المعلومات ← التشغيل على أي حال»، أو استثنِ مجلد البرنامج، أو افحص الملف في VirusTotal، أو قارن البصمة في `SHA256SUMS.txt`.
+الأداة لا تتصل بالإنترنت، ولا تحتاج صلاحيات مدير، ولا تكتب في سجل النظام. بعض برامج الحماية تنبّه على سكربتات Python غير الموقّعة. لا تعطّل الحماية: استثنِ مجلد الحزمة أو افحص الملف في VirusTotal أو قارن البصمة في `SHA256SUMS.txt`.
 
 ## حدود التعريب
 
@@ -80,6 +99,10 @@
 - صفحة التعريب لا تقدّم دعمًا لأي نسخة مقرصنة.
 
 ## سجل التغييرات
+
+### v1.1 — 2026-12-23
+
+- حزمة جديدة بنفس التعريب ونفس الخطوط (6,424 نصًا)، مع أداة تثبيت تعمل بـ Python 3.10+ بدل المثبّت التنفيذي، وحجم أصغر (3.6 م.ب).
 
 ### v1.0 — 2026-12-21
 
@@ -104,7 +127,7 @@
 
 An Arabic localization for ASTRONEER (Steam): in-game UI text, messages, research names and missions, with three UI fonts that include Arabic letters.
 
-Install: close the game and run `AstroneerArabicPatch.exe` (or copy `Astro-WindowsNoEditor_Arabic_P.pak` into `Astro\Content\Paks` manually). It adds one localization file only and does not change any original game file or touch save files. Remove with the same tool.
+Install: close the game, unzip the pack, double-click `TML_Launcher.pyw`, pick the game folder and press **تثبيت التعريب** (install). Or copy `payload\Astro\Content\Paks\Astro-WindowsNoEditor_Arabic_P.pak` into `Astro\Content\Paks` manually. Requires Python 3.10 or newer. It adds one localization file only and does not change any original game file or touch save files. Remove with the same tool.
 
 Download the latest version from [Releases](https://github.com/yumorgan34-netizen/ASTRONEER-Arabic/releases).
 This pack contains translation files only — no game assets. The game and its assets belong to their owners.
